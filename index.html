@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>拾光 AI ｜ 工作提示詞工坊</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf9f5;color:#20201e;font:16px/1.65 Arial,"Noto Sans CJK TC",sans-serif}main,header,footer{width:min(1150px,90%);margin:auto}header,nav,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:20px}header{height:84px;border-bottom:1px solid #ccc}a{color:inherit;text-decoration:none}nav{font-size:14px}strong{font-size:22px}i{color:#ef522c;font-style:normal}#hero{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;padding:48px 0}small{font: bold 12px monospace;letter-spacing:2px;color:#a23920}h1{font-size:clamp(42px,5vw,76px);line-height:1.2;letter-spacing:-.045em;margin:22px 0}p{color:#625e56;margin:12px 0 28px}button,.cta{background:#21221f;color:white;border:none;display:inline-block;border-radius:30px;font:inherit;padding:13px 24px;cursor:pointer}button:hover,.cta:hover{background:#bd391a;color:white}svg{width:100%;display:block}h2{font-size:32px;margin:8px 0}#work-items{padding:36px 0 70px;border-top:1px solid #ccc}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:24px}.card{background:white;color:inherit;text-align:left;border:1px solid #dedbd2;border-radius:20px;padding:25px;transition:.2s}.card:hover{transform:translateY(-4px);background:#fff2e7;color:inherit;border-color:coral}.card b{display:block;font-size:23px;margin:24px 0 6px}.card span{color:#656158;font-size:15px}.card em{float:right;font:24px Arial}.card i{font: bold 14px monospace}footer{border-top:1px solid #ccc;padding:26px 0;font-size:14px}dialog{border:0;border-radius:22px;padding:28px;width:min(92%,540px);color:inherit}dialog::backdrop{background:#16181788}textarea,input{display:block;width:100%;border:1px solid #ccc;border-radius:10px;font:inherit;padding:10px;margin:6px 0 18px}textarea{min-height:108px}#close{padding:4px 13px}#result{height:175px;background:#faf9f5}label{font-weight:bold}output{display:block;margin-top:10px}details{padding:22px 0;border-top:1px solid #ccc}summary{cursor:pointer;font-weight:bold}@media(max-width:760px){#hero,.grid{grid-template-columns:1fr}svg{max-width:360px;margin:auto}#hero{padding:36px 0 8px}header{height:70px}nav{gap:12px;font-size:13px}strong{font-size:18px}.card b{margin-top:10px}h2{font-size:26px}}
+</style>
+<header><strong><i>✳</i> 拾光 AI</strong><nav><a href="#work-items">工作項目</a><a href="#guide">使用說明 ↘</a></nav></header>
+<main>
+<section id="hero"><div><small>✳　AI PROMPT STUDIO</small>
+<h1>今天的工作，<br>從<i>一句話</i>開始。</h1>
+<p>選一項任務，寫下你的想法。<br>把零散的需求整理成 AI 看得懂的提示詞。</p>
+<a class="cta" href="#work-items">挑選工作項目　↘</a></div>
+<svg viewBox="0 0 500 470" aria-hidden="true">
+<defs><linearGradient id="petal" x2="1" y2=".8"><stop stop-color="#ffac54"/><stop offset=".52" stop-color="#ff602f"/><stop offset="1" stop-color="#cc3114"/></linearGradient><path id="star" d="M0 -32 Q3 -3 30 0 Q3 3 0 32 Q-3 3 -30 0 Q-3 -3 0 -32"/></defs>
+<circle cx="250" cy="235" r="209" fill="#efece2"/>
+<g transform="translate(250 235)" fill="url(#petal)" id="flower"></g>
+<ellipse cx="250" cy="235" rx="249" ry="82" transform="rotate(-32 250 235)" fill="none" stroke="#27231b" stroke-width="1.5"/>
+<circle cx="250" cy="235" r="70" fill="#ffefbd"/><g fill="#20201e"><ellipse cx="234" cy="220" rx="6" ry="14"/><ellipse cx="266" cy="220" rx="6" ry="14"/><path d="M219 248 Q250 291 281 248" fill="none" stroke="#20201e" stroke-width="6" stroke-linecap="round"/><use href="#star" x="83" y="85"/><use href="#star" x="426" y="358"/><circle cx="61" cy="376" r="11"/></g><use href="#star" x="435" y="82" fill="#ff6335"/></svg>
+</section>
+<section id="work-items"><small>01 / WORK ITEMS</small><h2>想完成什麼工作？</h2><div class="grid"></div></section>
+<details id="guide"><summary>如何使用提示詞？</summary><p>點選任務，填入主題和需求，按「整理提示詞」。確認文字後，複製到你常用的 AI 對話工具，再送出取得回答。本站在瀏覽器內整理文字，不會將輸入內容傳到伺服器。請先移除個資與機密資料。</p></details>
+</main>
+<footer>拾光 AI　© 2026<a href="#">回到頂端 ↑</a></footer>
+<dialog><div class="row"><h2 id="task"></h2><button id="close" aria-label="關閉">×</button></div>
+<form><label>主題或原始資料<textarea required id="topic"></textarea></label><label>其他需求（選填）<input id="extra" placeholder="例如：給初學者閱讀，語氣輕鬆"></label><button>整理提示詞 ↗</button></form>
+<section hidden id="ready"><label>你的提示詞<textarea id="result"></textarea></label><button id="copy">複製提示詞</button><output aria-live="polite"></output></section></dialog>
+<script>
+const $=s=>document.querySelector(s)
+for(let i=0;i<14;i++) $('#flower').insertAdjacentHTML('beforeend','<ellipse rx="49" ry="104" cy="-87" transform="rotate('+i*360/14+')" />')
+const tasks=[
+['社群貼文','把活動亮點寫成吸睛的貼文','週末市集，新品手沖咖啡試飲','提供三種開場，再寫一篇 200 字內的貼文，結尾加入行動呼籲與三個相關標籤。'],
+['企劃提案','從初步構想到完整執行計畫','為在地書店規劃親子讀書會','依序列出目標、受眾、活動流程、分工、預算項目與成效指標，以表格呈現時程。'],
+['商務信件','清楚表達合作邀約或進度通知','邀請插畫家討論聯名商品','撰寫兩個主旨與一封簡潔有禮的郵件，說明目的、合作價值和希望對方回覆的事項。'],
+['會議摘要','整理決議、待辦與負責人','貼上已移除個資的會議紀錄','分開整理已決議事項與待討論問題，並以表格列出任務、負責人和期限。'],
+['短影音腳本','安排每一鏡的畫面與旁白','30 秒介紹居家收納技巧','用前 3 秒引起好奇，以分鏡表列出秒數、畫面、旁白與字幕，最後加入互動提問。'],
+['商品介紹','從產品特色找出顧客在意的好處','手工陶杯，容量 300 毫升','先寫一句主標，接著列出特色對應的使用情境與好處，再提供一段適合電商頁面的短文。']]
+const modal=$('dialog'),form=$('form'),ready=$('#ready'),result=$('#result')
+let instruction
+tasks.forEach(([name,desc,sample,prompt],i)=>{
+ const card=document.createElement('button')
+ card.className='card'
+ card.innerHTML='<em>↗</em><i>/ 0'+(i+1)+'</i><b>'+name+'</b><span>'+desc+'</span>'
+ card.onclick=()=>{form.reset();ready.hidden=true;$('#task').textContent=name;$('#topic').placeholder=sample;instruction=prompt;modal.showModal();$('#topic').focus()}
+ $('.grid').append(card)
+})
+$('#close').onclick=()=>modal.close()
+form.oninput=()=>{ready.hidden=true;$('#topic').setCustomValidity('')}
+form.onsubmit=e=>{
+ e.preventDefault()
+ const topic=$('#topic').value.trim()
+ if(!topic){$('#topic').setCustomValidity('請填寫主題');form.reportValidity();return}
+ result.value=['請用繁體中文協助我完成「'+$('#task').textContent+'」。',instruction,'原始資料：'+topic,'其他需求：'+($('#extra').value.trim()||'簡潔自然，重點明確。'),'請勿虛構事實。缺少的資訊請標示待確認。'].join('\n')
+ ready.hidden=false;$('output').textContent='';result.focus()
+}
+$('#copy').onclick=async()=>{result.select();try{await navigator.clipboard.writeText(result.value);$('output').textContent='已複製，請貼到 AI 對話工具。'}catch{$('output').textContent='已選取文字，請手動複製。'}}
+</script></html>
